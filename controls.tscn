@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhwvo2p1ihfu6"]
+
+[ext_resource type="Script" path="res://controls.gd" id="1_gfie4"]
+[ext_resource type="Texture2D" uid="uid://bf06i7int8y6n" path="res://Assets/arrows-computer-keyboard-buttons-desktop-interface-web-icon-gaming-and-cybersport-stock-illustration-vector.png" id="2_q4uon"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -56.5
+offset_right = 23.5
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gfie4")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -91.5
+offset_right = 90.0
+offset_bottom = 91.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -71.0
+offset_right = 62.5
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "↑ =  Accelerate
+↓ = Brake
+← = Turn Left
+→ = Turn Right"
+
+[node name="Back" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="Arrows-computer-keyboard-buttons-desktop-interface-web-icon-gaming-and-cybersport-stock-illustration-vector" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(21, 52.5)
+scale = Vector2(1.66429, 1.88571)
+texture = ExtResource("2_q4uon")
+
+[connection signal="pressed" from="Panel/VBoxContainer/Back" to="." method="_on_back_pressed"]

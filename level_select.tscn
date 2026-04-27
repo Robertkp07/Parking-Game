@@ -1,0 +1,84 @@
+[gd_scene load_steps=5 format=3 uid="uid://cljljqb7o3un1"]
+
+[ext_resource type="Script" path="res://level_select.gd" id="1_pi6cj"]
+[ext_resource type="Texture2D" uid="uid://xmps5n7yo18d" path="res://Assets/Skærmbillede 2026-04-25 201346.png" id="2_cwdei"]
+[ext_resource type="Texture2D" uid="uid://vpfkqowd1in7" path="res://Assets/Skærmbillede 2026-04-25 201428.png" id="3_cefxi"]
+[ext_resource type="Texture2D" uid="uid://si4fdbyl52no" path="res://Assets/Skærmbillede 2026-04-25 201406.png" id="4_wnfwv"]
+
+[node name="Level select" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pi6cj")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -82.5
+offset_right = 53.0
+offset_bottom = 82.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -68.0
+offset_right = 31.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level 1" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 1"
+
+[node name="Level 2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 2"
+
+[node name="Level 3" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 3"
+
+[node name="Back" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="Skærmbillede2026-04-25201346" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(29.75, 126)
+scale = Vector2(1.06764, 0.793296)
+texture = ExtResource("2_cwdei")
+
+[node name="Skærmbillede2026-04-25201428" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-248.875, -116.875)
+scale = Vector2(0.62488, 0.648596)
+texture = ExtResource("3_cefxi")
+
+[node name="Skærmbillede2026-04-25201406" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(326.25, -187)
+scale = Vector2(0.495197, 0.470032)
+texture = ExtResource("4_wnfwv")
+
+[connection signal="pressed" from="VBoxContainer/Level 1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/Level 2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Level 3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]
